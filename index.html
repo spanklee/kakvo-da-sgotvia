@@ -52,6 +52,7 @@ h1{margin:0;font-size:clamp(34px,6vw,56px);line-height:1.04;font-weight:900;lett
     <div>
       <h1>Какво да сготвя днес?</h1>
       <p>Кажи ми какво имаш или какво ти се яде, а аз ще ти дам рецептата.</p>
+      <p class="demo" id="demoNote" hidden>Демо версия: рецептите с AI и разпознаването на снимки работят само в Claude. Тук разгледай менюто и примерните рецепти.</p>
     </div>
     <div class="plate3d" aria-hidden="true">
       <div class="dish"></div>
@@ -130,7 +131,9 @@ h1{margin:0;font-size:clamp(34px,6vw,56px);line-height:1.04;font-weight:900;lett
     <button class="go2" id="hqB">Добави</button>
     <label class="pill" for="file" id="camBtn"><img src="img/camera_with_flash.webp" alt="">Снимай</label>
   </div>
-  <input type="file" id="file" accept="image/jpeg,image/png,image/webp">
+  <input type="file" id="file" accept="image/*" capture="environment">
+  <input type="file" id="file2" accept="image/jpeg,image/png,image/webp" style="position:absolute;opacity:0;width:1px;height:1px">
+  <p class="hint" style="margin:8px 4px 0;font-size:14px">или <label for="file2" id="galLink" style="color:var(--acc);font-weight:800;cursor:pointer;text-decoration:underline">качи снимка от галерията</label></p>
   <div class="quick" id="hquick"></div>
   <div class="scan" id="scan"><img id="thumb" alt="Твоята снимка"><span id="scanT">Снимката е готова</span><button class="go2" id="detect">Разпознай</button></div>
 </section>
@@ -330,6 +333,7 @@ body{background:radial-gradient(70vmax 45vmax at 105% -5%,light-dark(#ffe0cc,#2a
 @keyframes drift{to{transform:translate(40px,30px) scale(1.15)}}
 .hin{position:relative}
 h1{text-shadow:0 2px 0 light-dark(rgba(255,255,255,.7),rgba(0,0,0,.4))}
+.demo{display:inline-block;margin-top:14px!important;font-size:14px!important;font-weight:700;color:var(--ink)!important;background:color-mix(in srgb,var(--card) 80%,transparent);border:1px solid var(--peachB);border-radius:14px;padding:8px 14px;max-width:46ch!important}
 .theme{position:absolute;top:16px;right:16px;z-index:3;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 80%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;color:var(--ink);box-shadow:var(--lift);transition:transform .3s}
 .theme:hover{transform:rotate(-20deg) scale(1.06)}
 .theme .moon,:root[data-theme=dark] .theme .sun{display:none}
@@ -588,8 +592,10 @@ function setPhoto(f){
   photo=f;$('#thumb').src=URL.createObjectURL(f);$('#scanT').textContent='Снимката е готова';$('#scan').classList.add('on');
 }
 $('#file').addEventListener('change',e=>setPhoto(e.target.files[0]));
+$('#file2').addEventListener('change',e=>setPhoto(e.target.files[0]));
 $('#detect').addEventListener('click',async()=>{
-  if(!sample||!photo||busy)return;
+  if(!sample){$('#scanT').textContent='Разпознаването на снимки работи само когато приложението е отворено в Claude. Тук напиши продуктите с текст.';return;}
+  if(!photo||busy)return;
   busy=true;$('#detect').disabled=true;$('#scanT').textContent='Гледам снимката…';
   try{
     const found=await sample.json('Снимката показва хладилник, рафт или продукти за готвене. Изброй всички хранителни продукти, които ясно се виждат, на български, с кратки имена с главна буква, в множествено число където е естествено (напр. "Яйца", "Кисело мляко", "Домати", "Пилешко филе"). Не измисляй неща, които не се виждат. Отговори само с JSON масив от низове. Ако не виждаш храна, върни [].',{images:photo});
@@ -672,11 +678,11 @@ status('Избери продукти и кухня, после натисни �
 if(window.claude&&claude.use){
   claude.use('sample').then(async s=>{
     sample=s;
-    if(!s){status('Тук не мога да питам Claude, затова виждаш само примери.');$('#camBtn').hidden=true;return;}
+    if(!s){status('Тук не мога да питам Claude, затова виждаш само примери.');$('#demoNote').hidden=false;return;}
     const l=await s.limits().catch(()=>null);
-    if(!l?.images)$('#camBtn').hidden=true;
+    if(!l?.images){$('#camBtn').hidden=true;$('#galLink').parentElement.hidden=true;}
   });
-}else{status('Отвори страницата в Claude, за да получаваш истински рецепти.');}
+}else{status('Отвори страницата в Claude, за да получаваш истински рецепти.');$('#demoNote').hidden=false;}
 }
 </script>
 </body>
