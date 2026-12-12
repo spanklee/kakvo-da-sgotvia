@@ -47,6 +47,7 @@ h1{margin:0;font-size:clamp(34px,6vw,56px);line-height:1.04;font-weight:900;lett
 </style>
 <section class="hero">
   <div class="orb o1"></div><div class="orb o2"></div>
+  <button class="favB" id="favB" aria-label="Любими рецепти"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8 3.6 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.6 0 5.7 3.5 4.5 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg><span id="favN" hidden>0</span></button>
   <button class="theme" id="themeB" aria-label="Смени светъл или тъмен режим"><svg class="sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
   <div class="wrap hin">
     <div>
@@ -182,6 +183,12 @@ h1{margin:0;font-size:clamp(34px,6vw,56px);line-height:1.04;font-weight:900;lett
   <h2>Коя кухня ти се яде?</h2>
   <p class="hint">Избери една или няколко.</p>
   <div class="cu" id="cu"></div>
+</section>
+<section class="sec" aria-label="Диета и изключения">
+  <h2>Нещо да избегнем?</h2>
+  <p class="hint">По желание. Изборът се запомня.</p>
+  <div class="diet" id="diet"></div>
+  <div class="search" style="margin-top:12px"><input id="dietX" placeholder="Друго, напр. без гъби, без лук" aria-label="Друго ограничение" autocomplete="off"></div>
 </section>
 <section class="sec" aria-label="Порции">
   <h2>За колко души?</h2>
@@ -402,6 +409,48 @@ h1{text-shadow:0 2px 0 light-dark(rgba(255,255,255,.7),rgba(0,0,0,.4))}
 .shot:active{transform:scale(.92)}
 .camX{width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:22px;cursor:pointer}
 </style>
+<div class="ck" id="ck" hidden role="dialog" aria-label="Режим готвене">
+  <div class="ckTop"><button type="button" class="camX ckX" id="ckX" aria-label="Затвори">✕</button><div class="ckT"><small id="ckN"></small><b id="ckR"></b></div><span class="ckTimer" id="ckTm" hidden></span></div>
+  <div class="ckBar"><i id="ckP"></i></div>
+  <div class="ckBody"><p id="ckS"></p><button type="button" class="ckGo" id="ckTB" hidden></button></div>
+  <div class="ckNav"><button type="button" id="ckPrev">← Назад</button><button type="button" class="go" id="ckNext">Напред →</button></div>
+</div>
+<style>
+.favB{position:absolute;top:16px;right:72px;z-index:3;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 80%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;color:var(--acc);box-shadow:var(--lift);cursor:pointer}
+.favB span{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--acc);color:#fff;font-size:12px;font-weight:900;display:grid;place-items:center;padding:0 5px}
+@media(max-width:700px){.favB{top:14px;right:70px}}
+.diet{display:flex;flex-wrap:wrap;gap:8px}
+.diet button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:9px 15px;font-weight:800;font-size:15px;color:var(--ink);cursor:pointer;box-shadow:var(--lift);transition:background .2s,border-color .2s}
+.diet button[aria-pressed=true]{background:var(--peach);border-color:var(--peachB);color:var(--acc)}
+.heart{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--mute);display:grid;place-items:center;cursor:pointer;transition:transform .2s,color .2s}
+.heart:active{transform:scale(.85)}
+.heart[aria-pressed=true]{color:var(--acc);border-color:var(--peachB)}
+.heart[aria-pressed=true] path{fill:currentColor}
+.rc{position:relative}.rc .rtop{padding-right:48px}
+.mh{position:relative;padding-right:56px}.mh .heart{top:0;right:0}
+.meta .kc{gap:4px;padding-left:10px}
+.tips{margin-top:22px;background:linear-gradient(160deg,var(--peach),var(--card2));border:1.5px solid var(--peachB);border-radius:20px;padding:16px 18px}
+.tips h3{margin:0 0 8px!important;display:flex;align-items:center;gap:8px;color:var(--acc)}
+.tips ul{margin:0;padding:0;list-style:none}
+.tips li{padding:7px 0 7px 26px;position:relative;font-weight:650;line-height:1.45}
+.tips li::before{content:"✦";position:absolute;left:4px;color:var(--acc)}
+.cookB{width:100%;margin-top:22px;justify-content:center}
+.ck{position:fixed;inset:0;z-index:150;background:var(--bg);display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom))}
+.ckTop{display:flex;align-items:center;gap:12px}
+.ckX{background:var(--peach)!important;color:var(--ink)!important;flex:none}
+.ckT{flex:1;min-width:0}.ckT small{display:block;color:var(--acc);font-weight:800}.ckT b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ckTimer{background:var(--acc);color:#fff;font-weight:900;font-size:18px;border-radius:999px;padding:8px 14px;font-variant-numeric:tabular-nums;cursor:pointer}
+.ckTimer.done{animation:pulse .8s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08);background:#d23c1e}}
+.ckBar{height:6px;background:var(--line);border-radius:3px;margin:14px 0 0;overflow:hidden}.ckBar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc));transition:width .3s}
+.ckBody{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px;overflow-y:auto;max-width:760px;margin:0 auto;width:100%}
+.ckBody p{font-size:clamp(24px,5.4vw,36px);font-weight:800;line-height:1.35;text-align:center;margin:0}
+.ckGo{border:2px solid var(--acc);background:var(--card);color:var(--acc);border-radius:999px;padding:12px 22px;font-size:18px;font-weight:900;cursor:pointer;box-shadow:var(--lift)}
+.ckNav{display:flex;gap:12px;max-width:760px;margin:0 auto;width:100%}
+.ckNav button{flex:1;height:60px;justify-content:center;font-size:18px}
+#ckPrev{border:1.5px solid var(--line);background:var(--card);border-radius:18px;font-weight:900;color:var(--ink)}
+#ckPrev:disabled{opacity:.4}
+</style>
 <script src="config.js" onerror="0"></script>
 <script>
 {
@@ -477,11 +526,15 @@ let touchedHome=true;
 let top='meat', sub='chicken', bq='';
 let sel=new Set(['Българска']);
 let extra=[], sugg=[], servV='2';
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch{return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch{}}};
+const DIETS=['Без свинско','Вегетарианско','Веганско','Без глутен','Без лактоза','Без ядки','Без люто','За деца','Леко (под 500 kcal)'];
+let diet=new Set(store.get('kds-diet',[])), dietX=store.get('kds-dietx','');
+let favs=store.get('kds-fav',[]);
 let photo=null, sample=null, busy=false;
 
 const DEMO=[
- {cuisine:'Българска',name:'Миш-маш с тиквички',desc:'Яйца, сирене и домати, бъркани с тиквички и чубрица. Бързо, сито и по нашенски.',time:20,difficulty:'лесно',uses:['Яйца','Сирене (краве)','Домати','Тиквичка'],shopping:[],ingredients:['4 яйца','150 г сирене','2 домата','1 тиквичка','2 с.л. олио','1 ч.л. червен пипер','чубрица, черен пипер'],steps:['Нарежи тиквичката и доматите на кубчета.','Задуши тиквичката в олиото 5 минути, добави доматите и червения пипер.','Разбий яйцата със сиренето и чубрицата, изсипи в тигана.','Бъркай на слаб огън, докато яйцата стегнат, и поръсни с черен пипер.']},
- {cuisine:'Италианска',name:'Фритата с тиквички и сирене',desc:'Италиански омлет, запечен на фурна с тиквички, домати и билки.',time:25,difficulty:'лесно',uses:['Яйца','Тиквичка','Домати','Сирене (краве)'],shopping:[],ingredients:['5 яйца','1 тиквичка','1 домат','80 г сирене','2 с.л. зехтин','1 ч.л. риган, ½ ч.л. босилек','сол, черен пипер'],steps:['Нарежи тиквичката на тънки кръгчета и я запържи в зехтина 4 минути.','Разбий яйцата с ригана, босилека, солта и пипера.','Залей тиквичката, нареди резени домат и натроши сиренето отгоре.','Печи 12 минути на 190 °C, докато се стегне и зачерви.']}
+ {cuisine:'Българска',name:'Миш-маш с тиквички',desc:'Яйца, сирене и домати, бъркани с тиквички и чубрица. Бързо, сито и по нашенски.',time:20,difficulty:'лесно',uses:['Яйца','Сирене (краве)','Домати','Тиквичка'],shopping:[],ingredients:['4 яйца','150 г сирене','2 домата','1 тиквичка','2 с.л. олио','1 ч.л. червен пипер','чубрица, черен пипер'],kcal:320,tips:['Посоли тиквичката и я остави 5 минути, после я изцеди. Така няма да пусне вода и ястието няма да стане воднисто.','Яйцата сложи накрая на съвсем слаб огън и ги махни, докато са още малко влажни, защото дояждат от топлината.','Без сирене? Става и с извара или кашкавал. Щипка чубрица в края дава най-силен аромат.'],steps:['Нарежи тиквичката и доматите на кубчета.','Задуши тиквичката в олиото 5 минути, добави доматите и червения пипер.','Разбий яйцата със сиренето и чубрицата, изсипи в тигана.','Бъркай на слаб огън, докато яйцата стегнат, и поръсни с черен пипер.']},
+ {cuisine:'Италианска',name:'Фритата с тиквички и сирене',desc:'Италиански омлет, запечен на фурна с тиквички, домати и билки.',time:25,difficulty:'лесно',uses:['Яйца','Тиквичка','Домати','Сирене (краве)'],shopping:[],ingredients:['5 яйца','1 тиквичка','1 домат','80 г сирене','2 с.л. зехтин','1 ч.л. риган, ½ ч.л. босилек','сол, черен пипер'],kcal:290,tips:['Запържи тиквичката на силен огън, без да я разбъркваш често, за да хване златиста коричка.','Използвай тиган, който може да влезе във фурната, за да не прехвърляш фритатата.','Лъжица прясно мляко или вода в яйцата я прави по-пухкава.'],steps:['Нарежи тиквичката на тънки кръгчета и я запържи в зехтина 4 минути.','Разбий яйцата с ригана, босилека, солта и пипера.','Залей тиквичката, нареди резени домат и натроши сиренето отгоре.','Печи 12 минути на 190 °C, докато се стегне и зачерви.']}
 ];
 
 /* ---------- render ---------- */
@@ -541,15 +594,25 @@ function renderBought(){ $('#bought').innerHTML=extra.map((t,i)=>`<span>Ще к�
 function addX(str){ let added=false; for(const t of String(str).split(/[,;\n]+/).map(x=>x.trim().toLowerCase()).filter(Boolean)) if(!extra.includes(t)){extra.push(t);added=true;} renderBought(); return added; }
 
 const LV={'лесно':'Лесно','средно':'Средно','трудно':'Трудно'};
+const HEART=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8 3.6 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.6 0 5.7 3.5 4.5 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>`;
+const kc=r=>r&&+r.kcal>0?`<span class="kc"><svg width="20" height="20" viewBox="0 0 24 24" fill="#ee6b3b"><path d="M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-2.5 1.2-4 2.5-5-.2 2 .8 3.3 2 3.5C11 9 10.5 5 12 2z"/></svg>~${Math.round(+r.kcal)} kcal</span>`:'';
+const fkey=r=>(r.cuisine+'|'+r.name).toLowerCase();
+const isFav=r=>favs.some(f=>fkey(f)===fkey(r));
+function renderFavN(){ const n=favs.length; $('#favN').textContent=n; $('#favN').hidden=!n; }
+function toggleFav(r){ if(!r)return; if(isFav(r))favs=favs.filter(f=>fkey(f)!==fkey(r)); else favs.unshift({...r,serv:r.serv||servV}); store.set('kds-fav',favs); renderFavN(); for(const b of document.querySelectorAll('.heart[data-fav]')){const x=shown[+b.dataset.fav];if(x)b.setAttribute('aria-pressed',isFav(x));} }
+function dietRule(){ const a=[...diet]; if(dietX.trim())a.push(dietX.trim()); return a.length?`ЗАДЪЛЖИТЕЛНИ ограничения, спазвай ги стриктно във всяка рецепта и предложение: ${a.join('; ')}.`:''; }
+function renderDiet(){ $('#diet').innerHTML=DIETS.map(d=>`<button aria-pressed="${diet.has(d)}" data-d="${esc(d)}">${esc(d)}</button>`).join(''); }
+let openI=-1;
 function card(r,i){
   const arr=a=>Array.isArray(a)?a:[];
   const li=a=>arr(a).map(x=>`<li>${esc(x)}</li>`).join('');
   const chips=a=>arr(a).map(x=>{const p=BYID[x]||findP(x);return `<span>${pic(p)}${esc(x)}</span>`}).join('');
   const shop=arr(r.shopping);
   return `<article class="rc">
+    <button class="heart" data-fav="${i}" aria-pressed="${isFav(r)}" aria-label="Любима">${HEART}</button>
     <div class="rtop"><img src="img/${CUI[r.cuisine]||'fork_and_knife_with_plate'}.webp" alt=""><div><small>${esc(r.cuisine)} кухня</small><h3>${esc(r.name)}</h3></div></div>
     <p>${esc(r.desc)}</p>
-    <div class="meta"><span><img src="img/alarm_clock.webp" alt="">${esc(r.time)} мин</span><span><img src="img/fork_and_knife_with_plate.webp" alt="">${esc(LV[String(r.difficulty).toLowerCase()]||r.difficulty)}</span></div>
+    <div class="meta"><span><img src="img/alarm_clock.webp" alt="">${esc(r.time)} мин</span><span><img src="img/fork_and_knife_with_plate.webp" alt="">${esc(LV[String(r.difficulty).toLowerCase()]||r.difficulty)}</span>${kc(r)}</div>
     ${arr(r.uses).length?`<div><div class="lbl">Основни продукти</div><div class="ings">${chips(r.uses)}</div></div>`:''}
     ${shop.length?`<div class="shopL"><div class="lbl">Списък за пазаруване</div><ul>${li(shop)}</ul><button class="copy" data-list="${esc(shop.join('\n'))}">Копирай списъка</button></div>`:''}
     <button class="openR" data-r="${i}">Виж рецептата <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -562,11 +625,14 @@ function openR(i){
   const arr=a=>Array.isArray(a)?a:[];
   const li=a=>arr(a).map(x=>`<li>${esc(x)}</li>`).join('');
   const shop=arr(r.shopping);
-  $('#mbody').innerHTML=`<div class="mh"><img src="img/${CUI[r.cuisine]||'fork_and_knife_with_plate'}.webp" alt=""><div><small>${esc(r.cuisine)} кухня</small><h2>${esc(r.name)}</h2></div></div>
+  openI=i;
+  $('#mbody').innerHTML=`<div class="mh"><button class="heart" data-fav="${i}" aria-pressed="${isFav(r)}" aria-label="Любима">${HEART}</button><img src="img/${CUI[r.cuisine]||'fork_and_knife_with_plate'}.webp" alt=""><div><small>${esc(r.cuisine)} кухня</small><h2>${esc(r.name)}</h2></div></div>
     <p>${esc(r.desc)}</p>
-    <div class="meta"><span><img src="img/alarm_clock.webp" alt="">${esc(r.time)} мин</span><span><img src="img/fork_and_knife_with_plate.webp" alt="">${esc(LV[String(r.difficulty).toLowerCase()]||r.difficulty)}</span><span>${esc(servV)} ${+servV===1?'порция':'порции'}</span></div>
+    <div class="meta"><span><img src="img/alarm_clock.webp" alt="">${esc(r.time)} мин</span><span><img src="img/fork_and_knife_with_plate.webp" alt="">${esc(LV[String(r.difficulty).toLowerCase()]||r.difficulty)}</span><span>${esc(r.serv||servV)} ${+(r.serv||servV)===1?'порция':'порции'}</span>${kc(r)}</div>
     ${shop.length?`<h3>Списък за пазаруване</h3><div class="shopL"><ul>${li(shop)}</ul><button class="copy" data-list="${esc(shop.join('\n'))}">Копирай списъка</button></div>`:''}
-    <div class="mcols"><div><h3>Продукти и подправки</h3><ul class="ingl">${li(r.ingredients)}</ul></div><div><h3>Приготвяне</h3><ol class="stepl">${li(r.steps)}</ol></div></div>`;
+    <div class="mcols"><div><h3>Продукти и подправки</h3><ul class="ingl">${li(r.ingredients)}</ul></div><div><h3>Приготвяне</h3><ol class="stepl">${li(r.steps)}</ol></div></div>
+    ${arr(r.tips).length?`<div class="tips"><h3><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>Съвети и трикове</h3><ul>${li(r.tips)}</ul></div>`:''}
+    ${arr(r.steps).length?`<button class="go cookB" id="cookB">Започни да готвиш <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`:''}`;
   $('#modal').hidden=false; document.body.classList.add('lock'); $('.sheet').scrollTop=0; $('#mx').focus();
 }
 function closeR(){ $('#modal').hidden=true; document.body.classList.remove('lock'); }
@@ -593,6 +659,29 @@ $('#addXB').addEventListener('click',()=>{if(busy)return;const v=$('#addX').valu
 $('#addX').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#addXB').click();}});
 $('#cards').addEventListener('click',e=>{const o=e.target.closest('button.openR');if(o)openR(+o.dataset.r);});
 $('#mx').addEventListener('click',closeR);
+document.addEventListener('click',e=>{const h=e.target.closest('.heart[data-fav]');if(!h)return;e.stopPropagation();toggleFav(shown[+h.dataset.fav]);});
+$('#favB').addEventListener('click',()=>{ if(busy)return; if(!favs.length){status('Още нямаш любими. Натисни сърчицето на рецепта.');return;} show(favs.slice()); $('#res').hidden=false; $('#resT').textContent='Любими рецепти'; $('#resNote').hidden=true; $('#shop').hidden=true; $('#moreB').hidden=true; $('#res').scrollIntoView({behavior:'smooth'}); });
+$('#diet').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;const d=b.dataset.d;diet.has(d)?diet.delete(d):diet.add(d);store.set('kds-diet',[...diet]);renderDiet();});
+$('#dietX').value=dietX; $('#dietX').addEventListener('input',e=>{dietX=e.target.value;store.set('kds-dietx',dietX);});
+/* ---------- режим готвене ---------- */
+let ckR=null, ckI=0, tmEnd=0, tmInt=null, wake=null;
+function stepMin(t){ const m=String(t).match(/(\d+(?:[.,]\d+)?)(?:\s*[-–до]+\s*(\d+(?:[.,]\d+)?))?\s*(минути|минута|мин|min|часа|час|ч\b)/i); if(!m)return 0; const v=parseFloat((m[2]||m[1]).replace(',','.')); return /^ч|час/i.test(m[3])?v*60:v; }
+function fmt(s){ s=Math.max(0,Math.round(s)); const m=Math.floor(s/60),x=s%60; return (m>=60?Math.floor(m/60)+':'+String(m%60).padStart(2,'0'):m)+':'+String(x).padStart(2,'0'); }
+function ckRender(){ const st=ckR.steps||[]; $('#ckN').textContent=`Стъпка ${ckI+1} от ${st.length}`; $('#ckR').textContent=ckR.name; $('#ckS').textContent=st[ckI]||''; $('#ckP').style.width=((ckI+1)/st.length*100)+'%'; $('#ckPrev').disabled=ckI===0; $('#ckNext').textContent=ckI===st.length-1?'Готово ✓':'Напред →'; const mn=stepMin(st[ckI]); $('#ckTB').hidden=!mn; if(mn)$('#ckTB').textContent=`⏱ Пусни таймер ${fmt(mn*60)}`; }
+function beep(){ try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.3,a.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+.3);o.start(a.currentTime+t);o.stop(a.currentTime+t+.3);});}catch{} try{navigator.vibrate&&navigator.vibrate([300,150,300,150,300]);}catch{} }
+function tmTick(){ const left=(tmEnd-Date.now())/1000, el=$('#ckTm'); if(left<=0){clearInterval(tmInt);tmInt=null;el.textContent='Готово! ⏰';el.classList.add('done');beep();return;} if(!el.dataset.ask)el.textContent='⏱ '+fmt(left); }
+function tmStart(min){ tmEnd=Date.now()+min*60000; const el=$('#ckTm'); el.hidden=false; el.classList.remove('done'); clearInterval(tmInt); tmInt=setInterval(tmTick,500); tmTick(); }
+function tmStop(){ clearInterval(tmInt); tmInt=null; $('#ckTm').hidden=true; $('#ckTm').classList.remove('done'); }
+async function ckOpen(r){ ckR=r; ckI=0; tmStop(); ckRender(); $('#ck').hidden=false; document.body.classList.add('lock'); try{wake=await navigator.wakeLock?.request('screen');}catch{} }
+function ckClose(){ $('#ck').hidden=true; tmStop(); try{wake&&wake.release();}catch{} wake=null; if($('#modal').hidden)document.body.classList.remove('lock'); }
+document.addEventListener('click',e=>{ if(e.target.closest('#cookB'))ckOpen(shown[openI]); });
+$('#ckX').addEventListener('click',ckClose);
+$('#ckPrev').addEventListener('click',()=>{if(ckI>0){ckI--;ckRender();}});
+$('#ckNext').addEventListener('click',()=>{ if(ckI<(ckR.steps||[]).length-1){ckI++;ckRender();} else ckClose(); });
+$('#ckTB').addEventListener('click',()=>tmStart(stepMin(ckR.steps[ckI])));
+$('#ckTm').addEventListener('click',()=>{ if(!tmInt||confirmStop())tmStop(); });
+function confirmStop(){ const el=$('#ckTm'); if(el.dataset.ask){delete el.dataset.ask;return true;} el.dataset.ask=1; el.textContent='Спри?'; setTimeout(()=>{delete el.dataset.ask;},2500); return false; }
+document.addEventListener('visibilitychange',async()=>{ if(!document.hidden&&!$('#ck').hidden&&!wake){try{wake=await navigator.wakeLock?.request('screen');}catch{}} });
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeR();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden)closeR();});
 document.addEventListener('click',async e=>{
@@ -659,16 +748,19 @@ async function cook(fresh){
   const common=`Кухни: ${cu.join(', ')}. ${cu.length===1?'Дай 3 различни рецепти от тази кухня.':'Дай по една рецепта за всяка кухня.'} Полето "cuisine" да е точно името на кухнята.
 Порции: ${servV}. Количествата в рецептата да са за толкова порции. В "time" напиши реалното общо време в минути.
 Рецептите да са истински, вкусни и характерни за кухнята. ${fresh?'Предложи различни ястия от обичайните, по-неочаквани идеи.':''}
-В "uses" изброй избраните продукти, които рецептата използва, с имената им ТОЧНО както са дадени (включително скобите).`;
+В "uses" изброй избраните продукти, които рецептата използва, с имената им ТОЧНО както са дадени (включително скобите).
+В "kcal" дай приблизителните калории на ЕДНА порция като цяло число.
+В "tips" дай 3 кратки и много практични съвета и трика точно за това ястие: как да се получи главният продукт (напр. месото да остане сочно и да не стане жилаво, зеленчуците да не пуснат вода, рибата да не се разпадне), с какво може да се замени някой продукт, и един трик за повече вкус.
+${dietRule()}`;
   let prompt;
   if(mode==='home'){
     prompt=`Ти си опитен готвач и пишеш на български. У дома има: ${cur.join('; ')}.
 ${SPICE} Те не се купуват.
 ${extra.length?`Потребителят ще купи и: ${extra.join(', ')}. Всяка рецепта трябва да използва поне един от тях, и те да са в "shopping" с количество.`:'Не използвай други пресни продукти освен наличните. "shopping" е празен масив.'}
 ${common}
-Дай и до 4 предложения за ЕДИН евтин продукт от всеки български магазин, който го няма по-горе и ще отключи по-вкусно ястие, с кратко обяснение с името на ястието, напр. "с него правиш домашен гювеч".
+Дай и до 4 предложения (спазвай ограниченията) за ЕДИН евтин продукт от всеки български магазин, който го няма по-горе и ще отключи по-вкусно ястие, с кратко обяснение с името на ястието, напр. "с него правиш домашен гювеч".
 Отговори само с JSON обект:
-{"recipes":[{"cuisine":"Българска","name":"име","desc":"едно апетитно изречение","time":25,"difficulty":"лесно|средно|трудно","uses":["Яйца"],"shopping":[],"ingredients":["4 яйца","1 ч.л. чубрица"],"steps":["кратка стъпка"]}],"suggestions":[{"item":"Лук","why":"с него правиш домашен гювеч"}]}
+{"recipes":[{"cuisine":"Българска","name":"име","desc":"едно апетитно изречение","time":25,"difficulty":"лесно|средно|трудно","uses":["Яйца"],"shopping":[],"ingredients":["4 яйца","1 ч.л. чубрица"],"steps":["кратка стъпка"],"kcal":350,"tips":["съвет"]}],"suggestions":[{"item":"Лук","why":"с него правиш домашен гювеч"}]}
 "recipes" трябва да има ${count} рецепти.`;
   }else{
     prompt=`Ти си опитен готвач и пишеш на български. Потребителят иска да сготви ястие с тези продукти и ще ги купи: ${cur.join('; ')}.
@@ -677,7 +769,7 @@ ${SPICE} Те не влизат в списъка за пазаруване.
 В "shopping" дай пълния списък за пазаруване за рецептата: всички продукти без подправките и основните неща по-горе, с точни количества за купуване в магазина (напр. "600 г пилешки бутчета", "2 червени чушки").
 ${common}
 Отговори само с JSON обект:
-{"recipes":[{"cuisine":"Българска","name":"име","desc":"едно апетитно изречение","time":45,"difficulty":"лесно|средно|трудно","uses":["Пилешки бутчета (долни)"],"shopping":["600 г пилешки бутчета"],"ingredients":["600 г пилешки бутчета","1 ч.л. червен пипер"],"steps":["кратка стъпка"]}]}
+{"recipes":[{"cuisine":"Българска","name":"име","desc":"едно апетитно изречение","time":45,"difficulty":"лесно|средно|трудно","uses":["Пилешки бутчета (долни)"],"shopping":["600 г пилешки бутчета"],"ingredients":["600 г пилешки бутчета","1 ч.л. червен пипер"],"steps":["кратка стъпка"],"kcal":520,"tips":["съвет"]}]}
 "recipes" трябва да има ${count} рецепти.`;
   }
   busy=true;$('#go').disabled=true;$('#moreB').hidden=true;lockShop(true);
@@ -708,17 +800,17 @@ $('#themeB').addEventListener('click',()=>{const t=root.dataset.theme==='dark'?'
 /* поява при скрол */
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}},{threshold:.08});for(const el of document.querySelectorAll('.sec,.res')){el.classList.add('rv');io.observe(el);}}
 
-renderMode(); renderCu(); renderServ(); renderBar();
+renderMode(); renderCu(); renderDiet(); renderServ(); renderBar(); renderFavN();
 status('Избери продукти и кухня, после натисни бутона.');
 
 /* ---------- AI: в Claude или през собствен сървър ---------- */
-function shrink(file){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const m=1280,k=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.85).split(',')[1]);};im.onerror=no;im.src=URL.createObjectURL(file);});}
+function shrink(file){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const m=1024,k=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.8).split(',')[1]);};im.onerror=no;im.src=URL.createObjectURL(file);});}
 function serverSample(url){
   return {
     limits:async()=>({images:true}),
     json:async(prompt,o={})=>{
       let image=null; if(o.images){const f=Array.isArray(o.images)?o.images[0]:o.images; image=await shrink(f);}
-      let r; try{ r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt,image})}); }catch{ throw {code:'network'}; }
+      let r; try{ r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt,image,fast:!!image})}); }catch{ throw {code:'network'}; }
       if(r.status===429) throw {code:'rate_limited'};
       if(!r.ok) throw {code:'server'};
       const d=await r.json().catch(()=>null); if(!d||d.error) throw {code:'invalid_json'};
