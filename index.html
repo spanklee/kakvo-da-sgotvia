@@ -47,7 +47,7 @@ h1{margin:0;font-size:clamp(34px,6vw,56px);line-height:1.04;font-weight:900;lett
 </style>
 <section class="hero">
   <div class="orb o1"></div><div class="orb o2"></div>
-  <button class="favB" id="favB" aria-label="Любими рецепти"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8 3.6 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.6 0 5.7 3.5 4.5 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg><span id="favN" hidden>0</span></button>
+  <button class="favB" id="favB" aria-label="Любими рецепти" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8 3.6 4.5 7.2 4.5c2 0 3.6 1.1 4.8 2.8 1.2-1.7 2.8-2.8 4.8-2.8 3.6 0 5.7 3.5 4.5 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>Любими <span id="favN">0</span></button>
   <button class="theme" id="themeB" aria-label="Смени светъл или тъмен режим"><svg class="sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
   <div class="wrap hin">
     <div>
@@ -416,8 +416,9 @@ h1{text-shadow:0 2px 0 light-dark(rgba(255,255,255,.7),rgba(0,0,0,.4))}
   <div class="ckNav"><button type="button" id="ckPrev">← Назад</button><button type="button" class="go" id="ckNext">Напред →</button></div>
 </div>
 <style>
-.favB{position:absolute;top:16px;right:72px;z-index:3;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 80%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;color:var(--acc);box-shadow:var(--lift);cursor:pointer}
-.favB span{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--acc);color:#fff;font-size:12px;font-weight:900;display:grid;place-items:center;padding:0 5px}
+.favB{position:absolute;top:16px;right:72px;z-index:3;height:46px;padding:0 14px 0 12px;gap:6px;font-weight:900;font-size:15px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 80%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;color:var(--acc);box-shadow:var(--lift);cursor:pointer}
+.favB[hidden]{display:none!important}
+.favB span{min-width:22px;height:22px;border-radius:11px;background:var(--acc);color:#fff;font-size:12.5px;font-weight:900;display:grid;place-items:center;padding:0 6px}
 @media(max-width:700px){.favB{top:14px;right:70px}}
 .diet{display:flex;flex-wrap:wrap;gap:8px}
 .diet button{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:9px 15px;font-weight:800;font-size:15px;color:var(--ink);cursor:pointer;box-shadow:var(--lift);transition:background .2s,border-color .2s}
@@ -598,7 +599,7 @@ const HEART=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke=
 const kc=r=>r&&+r.kcal>0?`<span class="kc"><svg width="20" height="20" viewBox="0 0 24 24" fill="#ee6b3b"><path d="M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-2.5 1.2-4 2.5-5-.2 2 .8 3.3 2 3.5C11 9 10.5 5 12 2z"/></svg>~${Math.round(+r.kcal)} kcal</span>`:'';
 const fkey=r=>(r.cuisine+'|'+r.name).toLowerCase();
 const isFav=r=>favs.some(f=>fkey(f)===fkey(r));
-function renderFavN(){ const n=favs.length; $('#favN').textContent=n; $('#favN').hidden=!n; }
+function renderFavN(){ const n=favs.length; $('#favN').textContent=n; $('#favB').hidden=!n; }
 function toggleFav(r){ if(!r)return; if(isFav(r))favs=favs.filter(f=>fkey(f)!==fkey(r)); else favs.unshift({...r,serv:r.serv||servV}); store.set('kds-fav',favs); renderFavN(); for(const b of document.querySelectorAll('.heart[data-fav]')){const x=shown[+b.dataset.fav];if(x)b.setAttribute('aria-pressed',isFav(x));} }
 function dietRule(){ const a=[...diet]; if(dietX.trim())a.push(dietX.trim()); return a.length?`ЗАДЪЛЖИТЕЛНИ ограничения, спазвай ги стриктно във всяка рецепта и предложение: ${a.join('; ')}.`:''; }
 function renderDiet(){ $('#diet').innerHTML=DIETS.map(d=>`<button aria-pressed="${diet.has(d)}" data-d="${esc(d)}">${esc(d)}</button>`).join(''); }
@@ -636,7 +637,7 @@ function openR(i){
   $('#modal').hidden=false; document.body.classList.add('lock'); $('.sheet').scrollTop=0; $('#mx').focus();
 }
 function closeR(){ $('#modal').hidden=true; document.body.classList.remove('lock'); }
-const ERR={not_granted:'Нужно е разрешение, за да питам Claude. Опитай пак и натисни „Разреши“.',rate_limited:'Твърде много заявки. Изчакай малко и опитай пак.',session_expired:'Влез отново в акаунта си.',image_rejected:'Снимката не става. Опитай с друга.',refused:'Не успях да отговоря. Промени продуктите и опитай пак.',invalid_json:'Отговорът се обърка. Натисни бутона още веднъж.',network:'Няма връзка със сървъра. Провери интернета.',server:'Сървърът върна грешка. Опитай след малко.'};
+const ERR={not_granted:'Нужно е разрешение, за да питам Claude. Опитай пак и натисни „Разреши“.',rate_limited:'Безплатният лимит на AI е изчерпан за момента. Изчакай минута-две и опитай пак.',session_expired:'Влез отново в акаунта си.',image_rejected:'Снимката не става. Опитай с друга.',refused:'Не успях да отговоря. Промени продуктите и опитай пак.',invalid_json:'Отговорът се обърка. Натисни бутона още веднъж.',network:'Няма връзка със сървъра. Провери интернета.',server:'Сървърът върна грешка. Опитай след малко.'};
 const errMsg=e=>ERR[e?.code]||'Нещо се обърка. Опитай пак.';
 
 /* ---------- events ---------- */
@@ -773,7 +774,7 @@ ${common}
 "recipes" трябва да има ${count} рецепти.`;
   }
   busy=true;$('#go').disabled=true;$('#moreB').hidden=true;lockShop(true);
-  $('#resT').textContent=extra.length?'Обновявам рецептите…':'Готвя идеи…';$('#resNote').hidden=true;$('#wait').hidden=false;status('');startWait();
+  $('#resT').textContent=extra.length?'Обновявам рецептите…':'Готвя идеи…';$('#resNote').hidden=true;$('#resNote').textContent='Ето как ще изглеждат. Натисни „Покажи рецепти“ долу за истински предложения.';$('#wait').hidden=false;status('');startWait();
   $('#cards').innerHTML=Array.from({length:count},()=>'<div class="skel"></div>').join('');
   $('#res').hidden=false;$('#res').scrollIntoView({behavior:'smooth'});
   try{
@@ -785,7 +786,7 @@ ${common}
     $('#resT').textContent=mode==='build'?'Твоите рецепти':(extra.length?'Рецепти с покупките':'С това, което имаш');
     $('#moreB').hidden=false;status('Готово!');
   }catch(e){
-    show(DEMO);$('#resT').textContent='Примерни рецепти';$('#resNote').hidden=false;$('#shop').hidden=true;status(errMsg(e));
+    show([]);$('#resT').textContent='Не успях да направя рецепти';$('#resNote').textContent=errMsg(e)+(e?.detail?' ('+e.detail+')':'');$('#resNote').hidden=false;$('#shop').hidden=true;status(errMsg(e));
   }
   $('#wait').hidden=true;stopWait();busy=false;$('#go').disabled=false;lockShop(false);
 }
@@ -812,7 +813,7 @@ function serverSample(url){
       let image=null; if(o.images){const f=Array.isArray(o.images)?o.images[0]:o.images; image=await shrink(f);}
       let r; try{ r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt,image,fast:!!image})}); }catch{ throw {code:'network'}; }
       if(r.status===429) throw {code:'rate_limited'};
-      if(!r.ok) throw {code:'server'};
+      if(!r.ok){ const t=await r.json().catch(()=>null); throw {code:'server',detail:t?.error?String(t.error).slice(0,120):'код '+r.status}; }
       const d=await r.json().catch(()=>null); if(!d||d.error) throw {code:'invalid_json'};
       return d.result;
     }
